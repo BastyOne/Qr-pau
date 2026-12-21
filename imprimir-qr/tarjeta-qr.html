@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarjeta QR imprimible — Regalo para Pau</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="qr-styles.css" />
+</head>
+<body>
+  <div class="studio">
+    <!-- ==================== CONTROLES ==================== -->
+    <aside class="controls">
+      <span class="brand-eyebrow">Estudio QR · Navidad</span>
+      <h1>Tarjeta QR para imprimir</h1>
+      <p class="lead">
+        Pega el link donde subiste la carpeta <strong>web/</strong>, elige el estilo
+        y el tamaño, ¡y listo para imprimir o guardar en PDF!
+      </p>
+
+      <div class="field">
+        <label for="qr-url">Link de la tarjeta web (URL)</label>
+        <input
+          id="qr-url"
+          type="url"
+          value="https://regalo-pau.netlify.app"
+          placeholder="https://tu-link.netlify.app"
+        />
+        <p class="field-hint">
+          Usa el link público (por ejemplo de Netlify Drop, Vercel o GitHub Pages)
+          para que abra desde el celular de Pau.
+        </p>
+        <p class="field-error" id="qr-error" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="card-name-input">Nombre en la tarjeta</label>
+        <input id="card-name-input" type="text" value="Pau" maxlength="20" />
+      </div>
+
+      <div class="field">
+        <label for="card-cta-input">Frase misteriosa</label>
+        <input
+          id="card-cta-input"
+          type="text"
+          value="Escanea con tu cámara para abrir tu sorpresa"
+          maxlength="70"
+        />
+      </div>
+
+      <div class="field">
+        <label>Tamaño de impresión</label>
+        <div class="segmented" data-setting="size">
+          <button type="button" class="seg-btn active" data-value="wallet">
+            Gift Card (9×6 cm)
+          </button>
+          <button type="button" class="seg-btn" data-value="a6">
+            Postal A6 (10.5×14.8 cm)
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Tema visual</label>
+        <div class="segmented" data-setting="theme">
+          <button type="button" class="seg-btn active" data-value="burgundy">
+            Burdeo elegante
+          </button>
+          <button type="button" class="seg-btn" data-value="ivory">
+            Marfil editorial
+          </button>
+        </div>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="toggle-cut" checked />
+        Mostrar línea punteada de recorte
+      </label>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="print-btn">
+          Imprimir / Guardar PDF
+        </button>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="download-svg-btn">
+            Descargar QR SVG
+          </button>
+          <button type="button" class="btn btn-secondary" id="download-png-btn">
+            Descargar QR PNG
+          </button>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>Tip antes de imprimir:</strong> prueba escanear la pantalla con tu
+        propio celular para confirmar que abre el link correcto. El QR usa corrección
+        alta (<strong>nivel H</strong>) para que el monograma del centro nunca afecte la lectura.
+      </div>
+
+      <div class="palette-strip" aria-hidden="true" title="Paleta del proyecto">
+        <span style="background:#6D1A36"></span>
+        <span style="background:#B57C99"></span>
+        <span style="background:#E03A7E"></span>
+        <span style="background:#D9A426"></span>
+        <span style="background:#7EC8E3"></span>
+      </div>
+    </aside>
+
+    <!-- ==================== PREVISUALIZACIÓN ==================== -->
+    <main class="preview-area">
+      <p class="preview-meta" id="preview-meta">Vista previa · Gift Card 90 × 60 mm · Burdeo elegante</p>
+
+      <div class="cut-guide" id="cut-guide">
+        <span class="cut-label">Recortar por la línea</span>
+
+        <div class="print-card size-wallet theme-burgundy" id="print-card">
+          <div class="card-frame">
+            <span class="card-deco deco-1" aria-hidden="true">✦</span>
+            <span class="card-deco deco-2" aria-hidden="true">✦</span>
+            <span class="card-deco deco-3" aria-hidden="true">•</span>
+            <span class="card-deco deco-4" aria-hidden="true">✦</span>
+
+            <div class="card-copy">
+              <span class="card-eyebrow">Navidad 2026</span>
+              <h2 class="card-title">
+                Para <em id="preview-name">Pau</em>
+              </h2>
+              <p class="card-cta" id="preview-cta">
+                Escanea con tu cámara para abrir tu sorpresa
+              </p>
+              <div class="card-bottom-row">
+                <span class="card-sub">Un detalle especial</span>
+                <span class="card-dots" aria-hidden="true">
+                  <span style="background:#B57C99"></span>
+                  <span style="background:#E03A7E"></span>
+                  <span style="background:#D9A426"></span>
+                  <span style="background:#7EC8E3"></span>
+                </span>
+              </div>
+            </div>
+
+            <div class="card-qr-box" id="qr-container" aria-label="Código QR de regalo"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="qr-engine.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const urlInput = document.getElementById("qr-url");
+      const nameInput = document.getElementById("card-name-input");
+      const ctaInput = document.getElementById("card-cta-input");
+      const errorEl = document.getElementById("qr-error");
+      const qrContainer = document.getElementById("qr-container");
+      const printCard = document.getElementById("print-card");
+      const previewName = document.getElementById("preview-name");
+      const previewCta = document.getElementById("preview-cta");
+      const previewMeta = document.getElementById("preview-meta");
+      const cutGuide = document.getElementById("cut-guide");
+      const toggleCut = document.getElementById("toggle-cut");
+
+      let currentSize = "wallet";
+      let currentTheme = "burgundy";
+      let lastSvgString = "";
+
+      function isFinderZone(r, c, n) {
+        const tl = r < 7 && c < 7;
+        const tr = r < 7 && c >= n - 7;
+        const bl = r >= n - 7 && c < 7;
+        return tl || tr || bl;
+      }
+
+      /**
+       * Renderiza un SVG estilizado (módulos redondeados, ojos editoriales en
+       * burdeo + fucsia/mostaza, y monograma central seguro con ECC H).
+       */
+      function buildStyledQRSVG(text, monogram) {
+        const qr = window.QREngine.generateQR(text, "H");
+        const n = qr.size;
+        const quiet = 3;
+        const total = n + quiet * 2;
+        const viewSize = 1000;
+        const cell = viewSize / total;
+
+        const center = n / 2;
+        // Radio de exclusión conservador para mantener alta lectura (ECC H soporta ~30%)
+        const logoHalf = Math.max(2.6, n * 0.115);
+
+        const isLogoZone = (r, c) =>
+          Math.abs(r + 0.5 - center) < logoHalf &&
+          Math.abs(c + 0.5 - center) < logoHalf;
+
+        const parts = [];
+        parts.push(
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${viewSize} ${viewSize}" width="${viewSize}" height="${viewSize}" role="img" aria-label="Código QR para ${monogram}">`
+        );
+        parts.push(`<rect width="${viewSize}" height="${viewSize}" rx="42" fill="#FCF6F8"/>`);
+
+        // Módulos de datos con esquinas suavemente redondeadas (estilo elegante)
+        const dotR = cell * 0.28;
+        const pad = cell * 0.06;
+        const w = cell - pad * 2;
+
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (!qr.modules[r][c]) continue;
+            if (isFinderZone(r, c, n) || isLogoZone(r, c)) continue;
+
+            const x = (c + quiet) * cell + pad;
+            const y = (r + quiet) * cell + pad;
+            // Sutil acento malva oscuro en diagonal lejana, mayoritariamente burdeo para máximo contraste
+            const fill = "#5C152E";
+            parts.push(
+              `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${w.toFixed(2)}" height="${w.toFixed(2)}" rx="${dotR.toFixed(2)}" fill="${fill}"/>`
+            );
+          }
+        }
+
+        // Ojos (finder patterns) estilizados en los 3 extremos
+        const eyes = [
+          { r: 0, c: 0, inner: "#E03A7E" },          // Superior izq: acento fucsia
+          { r: 0, c: n - 7, inner: "#D9A426" },      // Superior der: acento mostaza
+          { r: n - 7, c: 0, inner: "#6D1A36" },      // Inferior izq: burdeo clásico
+        ];
+
+        for (const eye of eyes) {
+          const x = (eye.c + quiet) * cell;
+          const y = (eye.r + quiet) * cell;
+          const outer = cell * 7;
+          const mid = cell * 5;
+          const core = cell * 3;
+          // Anillo exterior burdeo
+          parts.push(
+            `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${outer.toFixed(2)}" height="${outer.toFixed(2)}" rx="${(cell * 1.55).toFixed(2)}" fill="#6D1A36"/>`
+          );
+          // Hueco marfil
+          parts.push(
+            `<rect x="${(x + cell).toFixed(2)}" y="${(y + cell).toFixed(2)}" width="${mid.toFixed(2)}" height="${mid.toFixed(2)}" rx="${(cell * 1.0).toFixed(2)}" fill="#FCF6F8"/>`
+          );
+          // Centro coloreado (mantiene excelente contraste frente al fondo marfil)
+          parts.push(
+            `<rect x="${(x + cell * 2).toFixed(2)}" y="${(y + cell * 2).toFixed(2)}" width="${core.toFixed(2)}" height="${core.toFixed(2)}" rx="${(cell * 0.72).toFixed(2)}" fill="${eye.inner}"/>`
+          );
+        }
+
+        // Emblema central con monograma P + aro mostaza
+        const cx = viewSize / 2;
+        const cy = viewSize / 2;
+        const badgeR = (logoHalf * cell) * 0.94;
+        parts.push(`<circle cx="${cx}" cy="${cy}" r="${(badgeR * 1.08).toFixed(2)}" fill="#FCF6F8"/>`);
+        parts.push(`<circle cx="${cx}" cy="${cy}" r="${badgeR.toFixed(2)}" fill="#6D1A36" stroke="#D9A426" stroke-width="${(cell * 0.24).toFixed(2)}"/>`);
+        parts.push(
+          `<text x="${cx}" y="${(cy + badgeR * 0.34).toFixed(2)}" text-anchor="middle" font-family="Georgia, 'Cormorant Garamond', serif" font-style="italic" font-weight="700" font-size="${(badgeR * 1.12).toFixed(1)}" fill="#F0CF7A">${escapeXml(monogram)}</text>`
+        );
+
+        parts.push(`</svg>`);
+        return parts.join("");
+      }
+
+      function escapeXml(str) {
+        return String(str).replace(/[<>&'"]/g, (ch) => ({
+          "<": "&lt;",
+          ">": "&gt;",
+          "&": "&amp;",
+          "'": "&apos;",
+          '"': "&quot;",
+        })[ch]);
+      }
+
+      function render() {
+        const rawUrl = urlInput.value.trim();
+        const name = nameInput.value.trim() || "Pau";
+        const cta = ctaInput.value.trim() || "Escanea con tu cámara para abrir tu sorpresa";
+        const monogram = name.charAt(0).toUpperCase() || "P";
+
+        previewName.textContent = name;
+        previewCta.textContent = cta;
+
+        if (!rawUrl) {
+          errorEl.textContent = "Escribe una URL para generar el QR.";
+          return;
+        }
+
+        try {
+          lastSvgString = buildStyledQRSVG(rawUrl, monogram);
+          qrContainer.innerHTML = lastSvgString;
+          errorEl.textContent = "";
+        } catch (err) {
+          errorEl.textContent = err.message || "No se pudo generar el QR.";
+        }
+
+        const sizeLabel = currentSize === "wallet" ? "Gift Card 90 × 60 mm" : "Postal A6 105 × 148 mm";
+        const themeLabel = currentTheme === "burgundy" ? "Burdeo elegante" : "Marfil editorial";
+        previewMeta.textContent = `Vista previa · ${sizeLabel} · ${themeLabel}`;
+      }
+
+      // Botones segmentados
+      document.querySelectorAll(".segmented").forEach((group) => {
+        const setting = group.dataset.setting;
+        group.addEventListener("click", (e) => {
+          const btn = e.target.closest(".seg-btn");
+          if (!btn) return;
+          group.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          if (setting === "size") {
+            currentSize = btn.dataset.value;
+            printCard.classList.toggle("size-wallet", currentSize === "wallet");
+            printCard.classList.toggle("size-a6", currentSize === "a6");
+          } else if (setting === "theme") {
+            currentTheme = btn.dataset.value;
+            printCard.classList.toggle("theme-burgundy", currentTheme === "burgundy");
+            printCard.classList.toggle("theme-ivory", currentTheme === "ivory");
+          }
+          render();
+        });
+      });
+
+      toggleCut.addEventListener("change", () => {
+        cutGuide.classList.toggle("no-guide", !toggleCut.checked);
+      });
+
+      urlInput.addEventListener("input", render);
+      nameInput.addEventListener("input", render);
+      ctaInput.addEventListener("input", render);
+
+      document.getElementById("print-btn").addEventListener("click", () => {
+        window.print();
+      });
+
+      document.getElementById("download-svg-btn").addEventListener("click", () => {
+        if (!lastSvgString) return;
+        const blob = new Blob([lastSvgString], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "qr-regalo-pau.svg";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("download-png-btn").addEventListener("click", () => {
+        if (!lastSvgString) return;
+        const svgBlob = new Blob([lastSvgString], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(svgBlob);
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = 1200;
+          canvas.height = 1200;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, 1200, 1200);
+          URL.revokeObjectURL(url);
+          const pngUrl = canvas.toDataURL("image/png");
+          const a = document.createElement("a");
+          a.href = pngUrl;
+          a.download = "qr-regalo-pau.png";
+          a.click();
+        };
+        img.src = url;
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
